@@ -1,0 +1,119 @@
+#!/bin/bash
+
+# tell the script to exit immediately on any error rather than continuing to
+# the next command after the command with the error
+set -e
+
+# print each command being executed
+# set -x
+
+# TO CHECK AND USE
+# set -euo pipefail
+
+# Colors for status messages
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+CYAN='\033[0;36m'
+MAGENTA='\033[0;35m'
+NC='\033[0m' # No Color
+
+
+
+
+echo -e "${BLUE}###################################################${NC}"
+echo -e "${BLUE}#              ${YELLOW}AUTOMATIC CONFIGURATION            ${BLUE}#${NC}"
+echo -e "${BLUE}#                ${YELLOW}of MacOS and Linux               ${BLUE}#${NC}"
+echo -e "${BLUE}#                    ${YELLOW}for BIO410                   ${BLUE}#${NC}"
+echo -e "${BLUE}#            ${GREEN}®2026 - UFR chimie biologie          ${BLUE}#${NC}"
+echo -e "${BLUE}###################################################${NC}"
+
+echo -e "${BLUE}###################################################${NC}"
+echo -e "${BLUE}#${NC} This script will test your machine and install  ${BLUE}#${NC}"
+echo -e "${BLUE}#${NC}       - brew: a package manager                 ${BLUE}#${NC}"
+echo -e "${BLUE}#${NC}       - VSCode: an IDE from Microsoft corp.     ${BLUE}#${NC}"
+echo -e "${BLUE}#${NC}       - Python 3: a scientific coding langage   ${BLUE}#${NC}"
+echo -e "${BLUE}#${NC}  ${RED}Follow the instructions that will appear       ${BLUE}#${NC}"
+echo -e "${BLUE}#${NC}  ${RED}on your screen...                              ${BLUE}#${NC}"
+echo -e "${BLUE}###################################################${NC}\n"
+
+
+# tell the script to exit when you press ctrl-c
+trap "exit" INT
+
+function quiet() {
+    # run a command without any output
+    "$@" &>/dev/null
+}
+
+function exists() {
+    # run the quiet command to test for presence
+    quiet command -v "$@"
+}
+
+
+# Testing the environnement (MacOS or Linux)
+# TODO : Windows
+
+echo -e " ${MAGENTA} 1.>>>>>>>>>>>${NC} Detecting environment."
+# Initialise variables
+unameResult=`uname`
+isMacOS=false
+isLinux=false
+if [[ "$unameResult" == 'Darwin' ]]; then isMacOS=true;
+     echo -e "             ${GREEN}>${NC} Script launched on MacOS"
+elif [[ "$unameResult" == 'Linux' ]]; then isLinux=true;
+     echo -e "             ${GREEN}>${NC} Script launched on Linux"
+else echo -e "             ${RED}> Insupported environment.";
+     echo -e "************ BYE ****************${NC}"; exit 1
+fi
+
+
+# set up package management
+echo -e " ${MAGENTA} 2.>>>>>>>>>>>${NC} Set up package management."
+
+if [[ $isMacOS || $isLinux ]]; then
+   if ! exists brew; then
+#      /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+       echo -e "       ${CYAN}>>>>>>> Installation de brew${NC}"
+#      echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/trusktr/.zprofile
+#      eval "$(/opt/homebrew/bin/brew shellenv)"
+   else echo -e "             ${GREEN}>${NC} brew is already installed, skipped."
+   fi
+fi
+
+# set up vscode for MacOS
+if $isMacOS; then
+    FILE="/Applications/Visual Studio Code.app"
+    if test -d "$FILE"; then
+        echo -e "             ${GREEN}>${NC} VSCode already installed, skipped."
+    else
+        echo -e "       ${CYAN}>>>>>>> Installation de VSCode${NC}"
+        #brew install --cask visual-studio-code
+        echo "             > VSCode installed."
+    fi
+fi
+
+# set up vscode for MacOS
+if exists python; then
+        echo -e "             ${GREEN}>${NC} Python already installed, skipped."
+        echo -e "          ${CYAN}>${NC} Actual python version available: "#; #python --version
+    else
+        echo -e "       ${CYAN}>>>>>>> Installation de Python 3"
+        #brew install python
+        echo -e "             ${GREEN}>${NC} Python installed."
+        echo -e "             ${CYAN}>${NC} Actual python version available: "#; #python --version
+fi
+
+echo -e "\n       ${CYAN}>>>>>>> Your machine is set up${NC}."
+
+echo -e "\n ${MAGENTA} 3.>>>>>>>>>>>${NC} Testing the new set up."
+echo -e "       ${CYAN}>>>>>>> Creating a basic python script."
+
+HOMEDIR=`pwd`
+SAFEDIR="${HOMEDIR}/Desktop"
+
+cd $SAFEDIR
+
+
