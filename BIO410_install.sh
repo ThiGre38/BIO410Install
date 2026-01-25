@@ -22,21 +22,21 @@ NC='\033[0m' # No Color
 
 
 
-echo -e "${BLUE}###################################################${NC}"
-echo -e "${BLUE}#              ${YELLOW}AUTOMATIC CONFIGURATION            ${BLUE}#${NC}"
-echo -e "${BLUE}#                ${YELLOW}of MacOS and Linux               ${BLUE}#${NC}"
-echo -e "${BLUE}#                    ${YELLOW}for BIO410                   ${BLUE}#${NC}"
-echo -e "${BLUE}#            ${GREEN}®2026 - UFR chimie biologie          ${BLUE}#${NC}"
-echo -e "${BLUE}###################################################${NC}"
+echo -e " ${BLUE}###################################################${NC}"
+echo -e " ${BLUE}#              ${YELLOW}AUTOMATIC CONFIGURATION            ${BLUE}#${NC}"
+echo -e " ${BLUE}#                ${YELLOW}of MacOS and Linux               ${BLUE}#${NC}"
+echo -e " ${BLUE}#                    ${YELLOW}for BIO410                   ${BLUE}#${NC}"
+echo -e " ${BLUE}#            ${GREEN}®2026 - UFR chimie biologie          ${BLUE}#${NC}"
+echo -e " ${BLUE}###################################################${NC}"
 
-echo -e "${BLUE}###################################################${NC}"
-echo -e "${BLUE}#${NC} This script will test your machine and install  ${BLUE}#${NC}"
-echo -e "${BLUE}#${NC}       - brew: a package manager                 ${BLUE}#${NC}"
-echo -e "${BLUE}#${NC}       - VSCode: an IDE from Microsoft corp.     ${BLUE}#${NC}"
-echo -e "${BLUE}#${NC}       - Python 3: a scientific coding langage   ${BLUE}#${NC}"
-echo -e "${BLUE}#${NC}  ${RED}Follow the instructions that will appear       ${BLUE}#${NC}"
-echo -e "${BLUE}#${NC}  ${RED}on your screen...                              ${BLUE}#${NC}"
-echo -e "${BLUE}###################################################${NC}\n"
+echo -e " ${BLUE}###################################################${NC}"
+echo -e " ${BLUE}#${NC} This script will test your machine and install  ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}       - brew: a package manager                 ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}       - VSCode: an IDE from Microsoft corp.     ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}       - Python 3: a scientific coding langage   ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}  ${RED}Follow the instructions that will appear       ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}  ${RED}on your screen...                              ${BLUE}#${NC}"
+echo -e " ${BLUE}###################################################${NC}\n"
 
 
 # tell the script to exit when you press ctrl-c
@@ -61,8 +61,10 @@ echo -e " ${MAGENTA} 1.>>>>>>>>>>>${NC} Detecting environment."
 unameResult=`uname`
 isMacOS=false
 isLinux=false
+proc=` uname -m`
 if [[ "$unameResult" == 'Darwin' ]]; then isMacOS=true;
      echo -e "             ${GREEN}>${NC} Script launched on MacOS"
+     echo "             Processor: ${proc}"
 elif [[ "$unameResult" == 'Linux' ]]; then isLinux=true;
      echo -e "             ${GREEN}>${NC} Script launched on Linux"
 else echo -e "             ${RED}> Insupported environment.";
@@ -71,7 +73,7 @@ fi
 
 
 # set up package management
-echo -e " ${MAGENTA} 2.>>>>>>>>>>>${NC} Set up package management."
+echo -e "\n ${MAGENTA} 2.>>>>>>>>>>>${NC} Set up package management."
 
 if [[ $isMacOS || $isLinux ]]; then
    if ! exists brew; then
@@ -80,40 +82,62 @@ if [[ $isMacOS || $isLinux ]]; then
 #      echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/trusktr/.zprofile
 #      eval "$(/opt/homebrew/bin/brew shellenv)"
    else echo -e "             ${GREEN}>${NC} brew is already installed, skipped."
+        brew_version=`brew --version`
+        echo "             version: ${brew_version}"
    fi
 fi
 
+####### TODO ######
+####### Case isLinux
+
 # set up vscode for MacOS
 if $isMacOS; then
-    FILE="/Applications/Visual Studio Code.app"
-    if test -d "$FILE"; then
-        echo -e "             ${GREEN}>${NC} VSCode already installed, skipped."
+    FILE_LOC1="/Applications/Visual Studio Code.app"
+    FILE_LOC2="${HOME}/Applications/Visual Studio Code.app"
+    # Checks for presence of VSCode.app
+    if test -d "$FILE_LOC1" || -d "$FILE_LOC2"; then
+        echo -e "\n             ${GREEN}>${NC} VSCode already installed, skipped."
     else
-        echo -e "       ${CYAN}>>>>>>> Installation de VSCode${NC}"
+        echo -e "\n       ${CYAN}>>>>>>> Installation de VSCode${NC}"
         #brew install --cask visual-studio-code
-        echo "             > VSCode installed."
+        echo "\n             ${GREEN}>${NC} VSCode installed."
     fi
 fi
 
 # set up vscode for MacOS
 if exists python; then
         echo -e "             ${GREEN}>${NC} Python already installed, skipped."
-        echo -e "          ${CYAN}>${NC} Actual python version available: "#; #python --version
     else
         echo -e "       ${CYAN}>>>>>>> Installation de Python 3"
         #brew install python
         echo -e "             ${GREEN}>${NC} Python installed."
-        echo -e "             ${CYAN}>${NC} Actual python version available: "#; #python --version
+fi
+if exists python; then
+    python_version=`python --version`
+    echo -e "              version: ${python_version}"
 fi
 
-echo -e "\n       ${CYAN}>>>>>>> Your machine is set up${NC}."
+echo -e "\n       ${CYAN}>>>>>>> Your machine is set up.${NC}"
 
 echo -e "\n ${MAGENTA} 3.>>>>>>>>>>>${NC} Testing the new set up."
-echo -e "       ${CYAN}>>>>>>> Creating a basic python script."
+echo -e "       ${CYAN}>>>>>>> Creating a basic python script:${NC}\n"
 
-HOMEDIR=`pwd`
-SAFEDIR="${HOMEDIR}/Desktop"
 
-cd $SAFEDIR
+cat << 'EOF' > my_first_script.py
+#!/usr/bin/env python3
+print("Hello world!")
+EOF
+
+cat my_first_script.py
+
+echo -e "\n       ${CYAN}>>>>>>> Executing the script:${NC}"
+python my_first_script.py
+
+echo -e "\n ${MAGENTA} 4.>>>>>>>>>>>${NC} Python is working\n."
+echo -e "       ${CYAN}>>>>>>> End of script.${NC}\n"
+#HOMEDIR=`pwd`
+#SAFEDIR="${HOMEDIR}/Desktop"
+
+#cd $SAFEDIR
 
 
