@@ -81,6 +81,12 @@ if [[ $isMacOS || $isLinux ]]; then
        echo -e "       ${CYAN}>>>>>>> Installation de brew${NC}"
 #      echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/trusktr/.zprofile
 #      eval "$(/opt/homebrew/bin/brew shellenv)"
+       if ! exists brew; then
+           echo -e "\n ${RED} >>>>>>>>>>> Brew installation failed${NC}"
+           echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
+           echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
+           exit 1
+        fi
    else echo -e "             ${GREEN}>${NC} brew is already installed, skipped."
         brew_version=`brew --version`
         echo "             version: ${brew_version}"
@@ -100,7 +106,14 @@ if $isMacOS; then
     else
         echo -e "\n       ${CYAN}>>>>>>> Installation de VSCode${NC}"
         #brew install --cask visual-studio-code
-        echo -e "\n             ${GREEN}>${NC} VSCode installed."
+        if test -d "$FILE_LOC1"; then
+           echo -e "\n             ${GREEN}>${NC} VSCode installed."
+        else
+           echo -e "\n ${RED} >>>>>>>>>>> VSCode installation failed${NC}"
+           echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
+           echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
+           exit 1
+        fi
     fi
 fi
 
@@ -138,8 +151,8 @@ if exists python; then
 else
     echo -e "\n ${RED} >>>>>>>>>>> Python installation failed${NC}"
     echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
-    echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help$ <<<<<<<<<<<${NC}"
-
+    echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
+    exit 1
 fi
 
 echo -e "       ${CYAN}>>>>>>> End of script.${NC}\n"
