@@ -95,12 +95,12 @@ if $isMacOS; then
     FILE_LOC1="/Applications/Visual Studio Code.app"
     FILE_LOC2="${HOME}/Applications/Visual Studio Code.app"
     # Checks for presence of VSCode.app
-    if test -d "$FILE_LOC1" || -d "$FILE_LOC2"; then
+    if test -d "$FILE_LOC1" || test -d "$FILE_LOC2"; then
         echo -e "\n             ${GREEN}>${NC} VSCode already installed, skipped."
     else
         echo -e "\n       ${CYAN}>>>>>>> Installation de VSCode${NC}"
         #brew install --cask visual-studio-code
-        echo "\n             ${GREEN}>${NC} VSCode installed."
+        echo -e "\n             ${GREEN}>${NC} VSCode installed."
     fi
 fi
 
@@ -131,9 +131,17 @@ EOF
 cat my_first_script.py
 
 echo -e "\n       ${CYAN}>>>>>>> Executing the script:${NC}"
-python my_first_script.py
+if exists python; then
+    python my_first_script.py
 
-echo -e "\n ${MAGENTA} 4.>>>>>>>>>>>${NC} Python is working\n."
+    echo -e "\n ${MAGENTA} 4.>>>>>>>>>>>${NC} Python is working\n."
+else
+    echo -e "\n ${RED} >>>>>>>>>>> Python installation failed${NC}"
+    echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
+    echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help$ <<<<<<<<<<<${NC}"
+
+fi
+
 echo -e "       ${CYAN}>>>>>>> End of script.${NC}\n"
 #HOMEDIR=`pwd`
 #SAFEDIR="${HOMEDIR}/Desktop"
