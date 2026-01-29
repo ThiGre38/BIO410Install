@@ -19,25 +19,8 @@ CYAN='\033[0;36m'
 MAGENTA='\033[0;35m'
 NC='\033[0m' # No Color
 
-
-
-
-echo -e " ${BLUE}###################################################${NC}"
-echo -e " ${BLUE}#              ${YELLOW}AUTOMATIC CONFIGURATION            ${BLUE}#${NC}"
-echo -e " ${BLUE}#                ${YELLOW}of MacOS and Linux               ${BLUE}#${NC}"
-echo -e " ${BLUE}#                    ${YELLOW}for BIO410                   ${BLUE}#${NC}"
-echo -e " ${BLUE}#            ${GREEN}®2026 - UFR chimie biologie          ${BLUE}#${NC}"
-echo -e " ${BLUE}###################################################${NC}"
-
-echo -e " ${BLUE}###################################################${NC}"
-echo -e " ${BLUE}#${NC} This script will test your machine and install  ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC}       - brew: a package manager                 ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC}       - VSCode: an IDE from Microsoft corp.     ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC}       - Python 3: a scientific coding langage   ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC}  ${RED}Follow the instructions that will appear       ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC}  ${RED}on your screen...                              ${BLUE}#${NC}"
-echo -e " ${BLUE}###################################################${NC}\n"
-
+VSCODE='visual-studio-code'
+REMOVE=false
 
 # tell the script to exit when you press ctrl-c
 trap "exit" INT
@@ -51,7 +34,49 @@ function exists() {
     # run the quiet command to test for presence
     quiet command -v "$@"
 }
+title_sup(){
+echo -e " ${BLUE}###################################################${NC}"
+echo -e " ${BLUE}#              ${YELLOW}AUTOMATIC CONFIGURATION            ${BLUE}#${NC}"
+echo -e " ${BLUE}#                ${YELLOW}of MacOS and Linux               ${BLUE}#${NC}"
+echo -e " ${BLUE}#                    ${YELLOW}for BIO410                   ${BLUE}#${NC}"
+echo -e " ${BLUE}#         ${GREEN}®2026 TG - UFR chimie biologie          ${BLUE}#${NC}"
+echo -e " ${BLUE}###################################################${NC}"
+}
+title_inf(){
+echo -e " ${BLUE}###################################################${NC}"
+echo -e " ${BLUE}#${NC} This script will test your machine and install  ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}       - brew: a package manager                 ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}       - VSCode: an IDE from Microsoft corp.     ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}       - Python 3: a scientific coding langage   ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}  ${RED}Follow the instructions that will appear       ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}  ${RED}on your screen...                              ${BLUE}#${NC}"
+echo -e " ${BLUE}###################################################${NC}\n"
+}
+title_usage() {
+echo -e " ${BLUE}###################################################${NC}"
+echo -e " ${BLUE}#${NC} Usage: bash BIO410Install.sh [options]          ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} Options:                                        ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} --codium    install VSCodium instead of VSCode  ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} --remove    remove all Installation             ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} --help, -h    Show this                         ${BLUE}#${NC}"
+echo -e " ${BLUE}###################################################${NC}\n"
+}
 
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --codium) VSCODE='vscodium' ;;
+        --remove) REMOVE=true ;;
+        -h|--help) title_sup; title_usage; exit 0 ;;
+        *) echo "Option non reconnue: $1" >&2; title_usage; exit 1 ;;
+    esac
+    shift
+done
+
+
+title_sup
+title_inf
+exit 0
 
 # Testing the environnement (MacOS or Linux)
 # TODO : Windows
@@ -123,15 +148,15 @@ if $isMacOS; then
 fi
 
 # set up vscode for MacOS
-if exists python; then
+if exists python3; then
         echo -e "             ${GREEN}>${NC} Python already installed, skipped."
     else
         echo -e "       ${CYAN}>>>>>>> Installation de Python 3"
         #brew install python
         echo -e "             ${GREEN}>${NC} Python installed."
 fi
-if exists python; then
-    python_version=`python --version`
+if exists python3; then
+    python_version=`python3 --version`
     echo -e "             version: ${python_version}"
 fi
 
@@ -149,12 +174,12 @@ EOF
 cat my_first_script.py
 
 echo -e "\n       ${CYAN}>>>>>>> Executing the script:${NC}"
-if exists python; then
-    python my_first_script.py
+if exists python3; then
+    python3 my_first_script.py
 
-    echo -e "\n ${MAGENTA} 4.>>>>>>>>>>>${NC} Python is working\n."
+    echo -e "\n ${MAGENTA} 4.>>>>>>>>>>>${NC} Python3 is working\n."
 else
-    echo -e "\n ${RED} >>>>>>>>>>> Python installation failed${NC}"
+    echo -e "\n ${RED} >>>>>>>>>>> Python3 installation failed${NC}"
     echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
     echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
     exit 1

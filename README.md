@@ -96,4 +96,26 @@ Quelques copies d'écran sont disponibles ci-dessous pour illustrer cette liste 
 
 ## Suppression / réinstallation
 
+1. Suppression de python3
+
+```
+brew remove python
+```
+
+2. Suppression de VSCode/Codium
+
+Les dossiers et fichiers suivants seront effacés
+/Applications/Visual Studio Code.app/
+/Users/thierrygautier/Library/HTTPStorages/com.microsoft.VSCode
+/Users/thierrygautier/Library/Preferences/ByHost/com.microsoft.VSCode.ShipIt.FDF26271-C31D-593D-A810-88CE7D4C1BA2.plist
+/Users/thierrygautier/Library/Preferences/com.microsoft.VSCode.plist
+/var/folders/j7/_zcq0tqd19sbh37bxqbj23z80000gn/C/com.microsoft.VSCode
+
+3. [Suppression de brew](https://www.slingacademy.com/article/how-to-completely-uninstall-homebrew-and-remove-all-its-files/)
+
+
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh)"
+```
+
 ## Copyright
