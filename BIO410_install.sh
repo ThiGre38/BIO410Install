@@ -76,7 +76,7 @@ done
 
 title_sup
 title_inf
-exit 0
+#exit 0
 
 # Testing the environnement (MacOS or Linux)
 # TODO : Windows
@@ -94,6 +94,8 @@ if [[ "$unameResult" == 'Darwin' ]]; then isMacOS=true
      echo -e "             OS version: ${OSV}"
 elif [[ "$unameResult" == 'Linux' ]]; then isLinux=true
      echo -e "             ${GREEN}>${NC} Script launched on Linux"
+     echo -e "\n           ${YELLOW} This environment is not yet supported.${NC}"
+     exit 0
 else echo -e "\n             ${RED}> ERROR: Insupported environment."
      echo -e "\n ${RED} >>>>>>>>>>> This script works only on MacOS and Linux.${NC}"
      echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
@@ -126,16 +128,21 @@ fi
 ####### TODO ######
 ####### Case isLinux
 
-# set up vscode for MacOS
+# set up vscode/vscodium for MacOS
 if $isMacOS; then
     FILE_LOC1="/Applications/Visual Studio Code.app"
     FILE_LOC2="/Applications/VSCodium.app"
-    # Checks for presence of VSCode.app
-    if test -d "$FILE_LOC1" || test -d "$FILE_LOC2"; then
-        echo -e "\n             ${GREEN}>${NC} VSCode already installed, skipped."
-    else
+    # Checks for presence of VSCode.app or VSCodium.app
+    if test -d "$FILE_LOC1" && ${VSCODE}="visual-studio-code"; then
+        echo -e "\n             ${GREEN}>${NC} VSCode is installed."
+    elif test -d "$FILE_LOC2" && ${VSCODE}="vscodium"; then
+        echo -e "\n             ${GREEN}>${NC} VSCodium is installed."
+    fi
+
+    # Checks for user choice and install accordingly
+    if VSCODE="visual-studio-code"; then
         echo -e "\n       ${CYAN}>>>>>>> Installation de VSCode${NC}"
-        #brew install --cask visual-studio-code
+        brew install --cask ${VSCODE}
         if test -d "$FILE_LOC1"; then
            echo -e "\n             ${GREEN}>${NC} VSCode installed."
         else
@@ -145,9 +152,22 @@ if $isMacOS; then
            exit 1
         fi
     fi
+
+    if VSCODE="vscodium"; then
+        echo -e "\n       ${CYAN}>>>>>>> Installation de VSCodium${NC}"
+        brew install --cask ${VSCODE}
+        if test -d "$FILE_LOC2"; then
+           echo -e "\n             ${GREEN}>${NC} VSCodium installed."
+        else
+           echo -e "\n ${RED} >>>>>>>>>>> VSCodium installation failed${NC}"
+           echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
+           echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
+           exit 1
+        fi
+    fi
 fi
 
-# set up vscode for MacOS
+# set up python3 for MacOS
 if exists python3; then
         echo -e "             ${GREEN}>${NC} Python already installed, skipped."
     else
@@ -185,10 +205,13 @@ else
     exit 1
 fi
 
-echo -e "       ${CYAN}>>>>>>> End of script.${NC}\n"
-#HOMEDIR=`pwd`
-#SAFEDIR="${HOMEDIR}/Desktop"
+echo -e "       ${CYAN}>>>>>>> End of Installations.${NC}\n"
 
-#cd $SAFEDIR
+echo -e "\n ${MAGENTA} 5.>>>>>>>>>>>${NC} VSCode/Codium configuration."
+echo -e "\n       ${CYAN}>>>>>>> Souhaitez-vous effectuer la configuration ?${NC}"
+
+
+
+
 
 
