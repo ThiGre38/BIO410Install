@@ -58,17 +58,21 @@ function exists() {
 
 echo -e " ${MAGENTA} 1.>>>>>>>>>>>${NC} Detecting environment."
 # Initialise variables
-unameResult=`uname`
+unameResult=`uname -s`
 isMacOS=false
 isLinux=false
 proc=` uname -m`
-if [[ "$unameResult" == 'Darwin' ]]; then isMacOS=true;
+if [[ "$unameResult" == 'Darwin' ]]; then isMacOS=true
      echo -e "             ${GREEN}>${NC} Script launched on MacOS"
      echo "             Processor: ${proc}"
-elif [[ "$unameResult" == 'Linux' ]]; then isLinux=true;
+     OSV=`sw_vers 2>/dev/null | awk '/ProductVersion/ { print $2 }'`
+     echo -e "             OS version: ${OSV}"
+elif [[ "$unameResult" == 'Linux' ]]; then isLinux=true
      echo -e "             ${GREEN}>${NC} Script launched on Linux"
-else echo -e "             ${RED}> Insupported environment.";
-     echo -e "************ BYE ****************${NC}"; exit 1
+else echo -e "\n             ${RED}> ERROR: Insupported environment."
+     echo -e "\n ${RED} >>>>>>>>>>> This script works only on MacOS and Linux.${NC}"
+     echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
+     echo -e "  ${RED}          ************ BYE ****************${NC}\n"; exit 1
 fi
 
 
@@ -77,17 +81,18 @@ echo -e "\n ${MAGENTA} 2.>>>>>>>>>>>${NC} Set up package management."
 
 if [[ $isMacOS || $isLinux ]]; then
    if ! exists brew; then
-#      /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-       echo -e "       ${CYAN}>>>>>>> Installation de brew${NC}"
-#      echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/trusktr/.zprofile
-#      eval "$(/opt/homebrew/bin/brew shellenv)"
+        echo -e "       ${CYAN}>>>>>>> Installation de brew${NC}"
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+        echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ${HOME}/.zprofile
+        eval "$(/opt/homebrew/bin/brew shellenv)"
        if ! exists brew; then
            echo -e "\n ${RED} >>>>>>>>>>> Brew installation failed${NC}"
            echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
            echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
            exit 1
         fi
-   else echo -e "             ${GREEN}>${NC} brew is already installed, skipped."
+   else echo -e "             ${GREEN}>${NC} brew is installed."
         brew_version=`brew --version`
         echo "             version: ${brew_version}"
    fi
@@ -99,7 +104,7 @@ fi
 # set up vscode for MacOS
 if $isMacOS; then
     FILE_LOC1="/Applications/Visual Studio Code.app"
-    FILE_LOC2="${HOME}/Applications/Visual Studio Code.app"
+    FILE_LOC2="/Applications/VSCodium.app"
     # Checks for presence of VSCode.app
     if test -d "$FILE_LOC1" || test -d "$FILE_LOC2"; then
         echo -e "\n             ${GREEN}>${NC} VSCode already installed, skipped."
@@ -127,7 +132,7 @@ if exists python; then
 fi
 if exists python; then
     python_version=`python --version`
-    echo -e "              version: ${python_version}"
+    echo -e "             version: ${python_version}"
 fi
 
 echo -e "\n       ${CYAN}>>>>>>> Your machine is set up.${NC}"
