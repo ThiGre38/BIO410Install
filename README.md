@@ -51,10 +51,16 @@ bash BIO410_install.sh
 Pour installation VSCodium à la place de VSCode, ajouter l'option 'vscodium' :
 
 ```
-bash BIO410Install vscodium
+bash BIO410Install --codium
 ```
 
-Il n'y a pas d'autres options possible à ce stade. Lancer le script avec l'option -h ou --help affichera un court message d'explication avant de quitter
+La commande `bash BIO410Install -h` ou `--help` permet de lister les options possibles :
+
+  Usage: bash BIO410Install.sh [options]
+  Options:                                        
+  --codium    install VSCodium instead of VSCode
+  --remove    remove all Installation   
+  --help, -h  Show this message
 
 ## Configuration de VSCode/Codium
 

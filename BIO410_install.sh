@@ -58,15 +58,91 @@ echo -e " ${BLUE}#${NC} Usage: bash BIO410Install.sh [options]          ${BLUE}#
 echo -e " ${BLUE}#${NC} Options:                                        ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC} --codium    install VSCodium instead of VSCode  ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC} --remove    remove all Installation             ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC} --help, -h    Show this                         ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} --help, -h    Show this message                 ${BLUE}#${NC}"
 echo -e " ${BLUE}###################################################${NC}\n"
 }
 
+install_app(){
+   if test -d "$FILE_LOC";then
+       true
+   else
+       echo -e "\n       ${CYAN}>>>>>>> Installation de $1...${NC}"
+       brew install --cask $1
+       echo -e "\n             ${GREEN}>${NC} $1 is installed."
+   fi
+   echo -e "\n             ${GREEN}>${NC} $1 is installed."
+}
+
+complete_remove(){
+
+    title_sup
+    SUPP=0
+    echo -e "${RED} >>>>>>> ATTENTION : Do you want to uninstall? <<<<<<<${NC}"
+    while true; do
+	    read -p "Removing the set up? (yes/no) " yn
+	    case $yn in 
+	       [Yy]* ) SUPP=false; break;;
+	       [Nn]* ) SUPP=true; break;;
+	       * ) echo " > Please answer by typing [y]es or [n]o.";;
+	    esac
+	done
+
+    if $SUPP;then
+        echo -e "\n       ${CYAN}>>>>>>> End of Script.${NC}\n"
+        exit 0
+    else
+        echo -e "\n ${MAGENTA} >>>>>>>>>>>>${NC} ${RED} REMOVAL REQUESTED ${NC}"
+        echo -e "\n       ${RED}>>>>>>> Removing python?${NC}"
+        while true; do
+	        read -p "       Ready to start? (yes/no) " yn
+	        case $yn in 
+	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing python..."; echo "REMOVING!" #brew remove python
+                break;;
+	            [Nn]* ) echo -e "             ${RED}>${NC} Ok, leaving python"; break;;
+                * ) echo "             Please answer by typing [y]es or [n]o.";;
+            esac
+        done
+        echo -e "\n       ${RED}>>>>>>> Removing VScode/Codium?${NC}"
+        while true; do
+	        read -p "       Ready to start? (yes/no) " yn
+	        case $yn in 
+	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing VSC..."; VSC=1; break;;
+	            [Nn]* ) echo -e "             ${RED}>${NC} Ok, leaving VSC"; VSC=0; break;;
+                * ) echo "             Please answer by typing [y]es or [n]o.";;
+            esac
+        done
+        if [ "$VSC" == 1 ];then
+            if test -d "/Applications/Visual Studio Code.app"; then
+                echo "REMOVING VSCode" # brew remove visual-studio-code
+            fi
+            if test -d "/Applications/VSCodium.app"; then
+                echo "REMOVING VSCodium" # brew remove vscodium
+            fi
+        fi
+
+        echo -e "\n       ${RED}>>>>>>> Removing brew?${NC}"
+        while true; do
+	        read -p "       Ready to start? (yes/no) " yn
+	        case $yn in 
+	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing brew..."
+                echo "REMOVING BREW"
+                #/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh)"
+                break;;
+	            [Nn]* ) echo -e "             ${RED}>${NC} Ok, leaving brew"; break;;
+                * ) echo "             Please answer by typing [y]es or [n]o.";;
+            esac
+        done
+        echo -e "\n ${MAGENTA} >>>>>>>>>>>>${NC} ${RED} REMOVAL FINISHED ${NC}"
+    fi
+
+    echo -e "\n       ${CYAN}>>>>>>> End of Script.${NC}\n"
+    exit 0
+}
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --codium) VSCODE='vscodium' ;;
-        --remove) REMOVE=true ;;
+        --remove) complete_remove ;;
         -h|--help) title_sup; title_usage; exit 0 ;;
         *) echo "Option non reconnue: $1" >&2; title_usage; exit 1 ;;
     esac
@@ -76,7 +152,6 @@ done
 
 title_sup
 title_inf
-#exit 0
 
 # Testing the environnement (MacOS or Linux)
 # TODO : Windows
@@ -128,89 +203,87 @@ fi
 ####### TODO ######
 ####### Case isLinux
 
-# set up vscode/vscodium for MacOS
+# If MacOs, then install app according to user selection
 if $isMacOS; then
-    FILE_LOC1="/Applications/Visual Studio Code.app"
-    FILE_LOC2="/Applications/VSCodium.app"
-    # Checks for presence of VSCode.app or VSCodium.app
-    if test -d "$FILE_LOC1" && ${VSCODE}="visual-studio-code"; then
-        echo -e "\n             ${GREEN}>${NC} VSCode is installed."
-    elif test -d "$FILE_LOC2" && ${VSCODE}="vscodium"; then
-        echo -e "\n             ${GREEN}>${NC} VSCodium is installed."
-    fi
-
-    # Checks for user choice and install accordingly
-    if VSCODE="visual-studio-code"; then
-        echo -e "\n       ${CYAN}>>>>>>> Installation de VSCode${NC}"
-        brew install --cask ${VSCODE}
-        if test -d "$FILE_LOC1"; then
-           echo -e "\n             ${GREEN}>${NC} VSCode installed."
-        else
-           echo -e "\n ${RED} >>>>>>>>>>> VSCode installation failed${NC}"
-           echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
-           echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
-           exit 1
-        fi
-    fi
-
-    if VSCODE="vscodium"; then
-        echo -e "\n       ${CYAN}>>>>>>> Installation de VSCodium${NC}"
-        brew install --cask ${VSCODE}
-        if test -d "$FILE_LOC2"; then
-           echo -e "\n             ${GREEN}>${NC} VSCodium installed."
-        else
-           echo -e "\n ${RED} >>>>>>>>>>> VSCodium installation failed${NC}"
-           echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
-           echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
-           exit 1
-        fi
+ 
+    if [[ ${VSCODE} = "visual-studio-code" ]];then
+        FILE_LOC="/Applications/Visual Studio Code.app"
+        app="visual-studio-code"
+        install_app ${app}
+    elif [[ ${VSCODE} = "vscodium" ]];then
+        FILE_LOC="/Applications/VSCodium.app"
+        app="vscodium"
+        install_app ${app}
+    else 
+        echo -e "\n ${RED} >>>>>>>>>>> Invalid option.${NC}"
+        exit 1
     fi
 fi
 
-# set up python3 for MacOS
+# Install python3 for MacOS
 if exists python3; then
-        echo -e "             ${GREEN}>${NC} Python already installed, skipped."
+        echo -e "             ${GREEN}>${NC} Python is installed."
     else
-        echo -e "       ${CYAN}>>>>>>> Installation de Python 3"
-        #brew install python
-        echo -e "             ${GREEN}>${NC} Python installed."
+        echo -e "       ${CYAN}>>>>>>> Installation de Python3"
+        brew install python
+        echo -e "             ${GREEN}>${NC} Python3 installed."
 fi
+
+# Display python version
 if exists python3; then
     python_version=`python3 --version`
     echo -e "             version: ${python_version}"
 fi
 
+# Machine is correctly set up
 echo -e "\n       ${CYAN}>>>>>>> Your machine is set up.${NC}"
 
+# Testing python with a basic script
 echo -e "\n ${MAGENTA} 3.>>>>>>>>>>>${NC} Testing the new set up."
 echo -e "       ${CYAN}>>>>>>> Creating a basic python script:${NC}\n"
 
-
+# creating the python script
 cat << 'EOF' > my_first_script.py
 #!/usr/bin/env python3
 print("Hello world!")
 EOF
 
+# Displaying the script
 cat my_first_script.py
 
+# Executing the script
 echo -e "\n       ${CYAN}>>>>>>> Executing the script:${NC}"
 if exists python3; then
+    echo "python3 my_first_script.py"
     python3 my_first_script.py
-
+    # if it displays properly
     echo -e "\n ${MAGENTA} 4.>>>>>>>>>>>${NC} Python3 is working\n."
-else
+else # Failure
     echo -e "\n ${RED} >>>>>>>>>>> Python3 installation failed${NC}"
     echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
     echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
     exit 1
 fi
 
+# End of set up
 echo -e "       ${CYAN}>>>>>>> End of Installations.${NC}\n"
 
-echo -e "\n ${MAGENTA} 5.>>>>>>>>>>>${NC} VSCode/Codium configuration."
-echo -e "\n       ${CYAN}>>>>>>> Souhaitez-vous effectuer la configuration ?${NC}"
+# Code/Codium configuration
+echo -e "\n ${MAGENTA} 5.>>>>>>>>>>>${NC} VSCode/VSCodium configuration."
+echo -e "\n       ${CYAN}>>>>>>> Do you want to start the configuration ?${NC}"
+
+while true; do
+	read -p "       Ready to start? (yes/no) " yn
+	case $yn in 
+	    [Yy]* ) echo -e "             ${GREEN}>${NC} Ok, starting the configuration..."; CONF=1; break;;
+	   [Nn]* ) echo -e "             ${GREEN}>${NC} Ok, skipping the configuration!"; CONF=0; break;;
+       * ) echo "             Please answer by typing [y]es or [n]o.";;
+    esac
+done
 
 
+
+# Suppression of the installed programs (brew-VSCode/VSCodium/python3)
 
 
 
