@@ -62,6 +62,7 @@ echo -e " ${BLUE}#${NC} --help, -h    Show this message                 ${BLUE}#
 echo -e " ${BLUE}###################################################${NC}\n"
 }
 
+# Install VSCode or VSCodium according to user request
 install_app(){
    if test -d "$FILE_LOC";then
        true
@@ -73,6 +74,8 @@ install_app(){
    echo -e "\n             ${GREEN}>${NC} $1 is installed."
 }
 
+
+# Suppression of the installed programs (brew-VSCode/VSCodium/python3)
 complete_remove(){
 
     title_sup
@@ -87,6 +90,7 @@ complete_remove(){
 	    esac
 	done
 
+# Beginning of removal
     if $SUPP;then
         echo -e "\n       ${CYAN}>>>>>>> End of Script.${NC}\n"
         exit 0
@@ -281,10 +285,28 @@ while true; do
     esac
 done
 
+if [ "$CONF" == 1 ]; then
+echo -e "             ${GREEN}>${NC} Starting ${VSCODE}..."
+    echo "1. Put both VScode/Codium and terminal windows visible"
+    if [ "$VSCODE" == 'vscodium' ]; then
+        open "/Applications/VSCodium.app"
+    else
+        open "/Applications/Visual\ Studio\ Code.app"
+    fi
+    echo "2. Click the file icon at the top of the left tool bar."
+    echo "3. Click then the 'Open Folder' button"
+    echo "4. Navigate to the 'BIO410_Install' folder containing this script and validate"
+    echo "5. Tick the 'Trust the authors of all files in the parent folder' box"
+    echo "6. Validate with 'Yes, I trust the authors'"
+    echo "7. Double-click the file 'my_first_script.py', created by this bash script"
+    echo "8. In the small window proposing to install python extension at the right bottom"
+    echo "9. Click the 'Install' button"
+    echo "10. Finally, click the 'run' button (triangle) visible on the same line as the script name"
+    echo -e "\n** ${GREEN}Congratulations, set up is complete${NC} **"
+    echo -e "\nScreenshots are available at this address in the chapter"
+    echo "Configuration de VSCode/Codium"
+    echo -e "\nhttps://github.com/ThiGre38/BIO410Install/blob/main/README.md"
+fi
 
-
-# Suppression of the installed programs (brew-VSCode/VSCodium/python3)
-
-
-
-
+echo -e "\n       ${CYAN}>>>>>>> End of Script.${NC}\n"
+exit 0
