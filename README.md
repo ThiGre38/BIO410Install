@@ -106,7 +106,7 @@ Quelques copies d'écran sont disponibles ci-dessous pour illustrer cette liste 
 - Validez la fenêtre proposant l'installation de l'extension python qui s'affiche dans le coin inférieur droit de la fenêtre principale
 - Validez en cliquant le bouton 'Install'
 
-1[4](img/4ouvre.png)
+![4](img/4ouvre.png)
 
 - Enfin cliquez le bouton 'run' (en forme de triangle) visible maintenant sur la ligne du nom du script comme indiqué dans la figure suivante
 
@@ -137,4 +137,4 @@ Les dossiers et fichiers relatifs aux IDE présents sur le disque seront effacé
 
 ## Copyright
 
-- MIT License, please see the [licence file](LICENCE)
+- MIT License, please see the [licence file](LICENCE.md)
