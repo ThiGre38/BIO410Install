@@ -1,4 +1,13 @@
 #!/bin/bash
+#: Title       : BIO410_Install
+#: Date        : 2026-01-23
+#: Updated     : 2026-03-10
+#: Author      : Thierry Gautier <tgauti@free.fr>
+#: Version     : 1.2b
+#: Description : Automatize a Macintosh for the BIO410 "Projet en biologie computationnelle" Practical.
+#: Usage       : bash BIO410_Install.sh [options]
+#: Options     : --codium, --zed, --remove, --help, --version
+
 
 # tell the script to exit immediately on any error rather than continuing to
 # the next command after the command with the error
@@ -11,7 +20,8 @@ set -e
 # set -euo pipefail
 
 # Colors for status messages
-RED='\033[0;31m'
+VERSION=1.2b
+RED='\033[1;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
@@ -54,11 +64,13 @@ echo -e " ${BLUE}###################################################${NC}\n"
 }
 title_usage() {
 echo -e " ${BLUE}###################################################${NC}"
-echo -e " ${BLUE}#${NC} Usage: bash BIO410Install.sh [options]          ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC} Options:                                        ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC} --codium    install VSCodium instead of VSCode  ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC} --remove    remove all Installation             ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC} --help, -h    Show this message                 ${BLUE}#${NC}"
+echo -e " ${BLUE}# ${YELLOW}Usage${NC}: bash BIO410Install.sh [options]          ${BLUE}#${NC}"
+echo -e " ${BLUE}# ${YELLOW}Options${NC}:                                        ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} --codium       install VSCodium as IDE          ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} --zed          install Zed as IDE               ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} --remove       ${RED}remove all Installations         ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} --help, -h     Show this message                ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} --version, -v  Display version info             ${BLUE}#${NC}"
 echo -e " ${BLUE}###################################################${NC}\n"
 }
 
@@ -83,7 +95,7 @@ complete_remove(){
     echo -e "${RED} >>>>>>> ATTENTION : Do you want to uninstall? <<<<<<<${NC}"
     while true; do
 	    read -p "Removing the set up? (yes/no) " yn
-	    case $yn in 
+	    case $yn in
 	       [Yy]* ) SUPP=false; break;;
 	       [Nn]* ) SUPP=true; break;;
 	       * ) echo " > Please answer by typing [y]es or [n]o.";;
@@ -99,7 +111,7 @@ complete_remove(){
         echo -e "\n       ${RED}>>>>>>> Removing python?${NC}"
         while true; do
 	        read -p "       Ready to start? (yes/no) " yn
-	        case $yn in 
+	        case $yn in
 	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing python..."; echo "REMOVING!" #brew remove python
                 break;;
 	            [Nn]* ) echo -e "             ${RED}>${NC} Ok, leaving python"; break;;
@@ -109,7 +121,7 @@ complete_remove(){
         echo -e "\n       ${RED}>>>>>>> Removing VScode/Codium?${NC}"
         while true; do
 	        read -p "       Ready to start? (yes/no) " yn
-	        case $yn in 
+	        case $yn in
 	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing VSC..."; VSC=1; break;;
 	            [Nn]* ) echo -e "             ${RED}>${NC} Ok, leaving VSC"; VSC=0; break;;
                 * ) echo "             Please answer by typing [y]es or [n]o.";;
@@ -127,7 +139,7 @@ complete_remove(){
         echo -e "\n       ${RED}>>>>>>> Removing brew?${NC}"
         while true; do
 	        read -p "       Ready to start? (yes/no) " yn
-	        case $yn in 
+	        case $yn in
 	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing brew..."
                 echo "REMOVING BREW"
                 #/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh)"
@@ -148,6 +160,7 @@ while [[ $# -gt 0 ]]; do
         --codium) VSCODE='vscodium' ;;
         --remove) complete_remove ;;
         -h|--help) title_sup; title_usage; exit 0 ;;
+        -v|--version) echo -e "${BLUE}NewYearArchitecture${NC}: version ${VERSION}, TG®2026."; exit 0;;
         *) echo "Option non reconnue: $1" >&2; title_usage; exit 1 ;;
     esac
     shift
@@ -209,7 +222,7 @@ fi
 
 # If MacOs, then install app according to user selection
 if $isMacOS; then
- 
+
     if [[ ${VSCODE} = "visual-studio-code" ]];then
         FILE_LOC="/Applications/Visual Studio Code.app"
         app="visual-studio-code"
@@ -218,7 +231,7 @@ if $isMacOS; then
         FILE_LOC="/Applications/VSCodium.app"
         app="vscodium"
         install_app ${app}
-    else 
+    else
         echo -e "\n ${RED} >>>>>>>>>>> Invalid option.${NC}"
         exit 1
     fi
@@ -278,7 +291,7 @@ echo -e "\n       ${CYAN}>>>>>>> Do you want to start the configuration ?${NC}"
 
 while true; do
 	read -p "       Ready to start? (yes/no) " yn
-	case $yn in 
+	case $yn in
 	    [Yy]* ) echo -e "             ${GREEN}>${NC} Ok, starting the configuration..."; CONF=1; break;;
 	   [Nn]* ) echo -e "             ${GREEN}>${NC} Ok, skipping the configuration!"; CONF=0; break;;
        * ) echo "             Please answer by typing [y]es or [n]o.";;

@@ -6,9 +6,11 @@ Ce script bash a pour objectif d'automatiser la préparation d'un Macintosh pour
 
 Ce sours est proposé dans le programme de seconde année de la [Licence Sciences de la vie](https://formations.univ-grenoble-alpes.fr/fr/catalogue-2021/licence-XA/licence-sciences-de-la-vie-IAIB1MEI.html)[Université Grenoble Alpes](https://formations.univ-grenoble-alpes.fr/fr/index.html).
 
+Ce script est toujours en développement et peut entraîner des disfonctionnements. Utilisez-le en connaissance de cause.
+
 ## Prérequis
 
-Il suffit d'avoir un Macintosh tournant sous une version récente de MacOS (à partir de Sequoia), un accès au terminal (localisé dans le dossier `/Applications/Utilitaires/`), et les droits administrateurs sur le compte utilisateur.
+Il suffit d'avoir un Macintosh tournant sous une version récente de MacOS (à partir de Sequoia), un accès au Terminal (localisé dans le dossier `/Applications/Utilitaires/`), et les droits administrateurs sur le compte utilisateur.
 
 Les outills en ligne de commande de Xcode doivent être installés. Ceci est réalisé par la commande suivante à taper dans le terminal :
 
@@ -40,37 +42,52 @@ En cas d'échec, le script stoppe en indiquant l'étape bloquante et invite à r
 git clone https://github.com/ThiGre38/BIO410Install.git
 cd BIO410Install
 ```
+
+- Si vous n'avez pas git d'installer sur votre machine, télécharger le [lien suivant](https://github.com/ThiGre38/BIO410Install/archive/refs/heads/main.zip)
+- Décompressez le fichier BIO410Install-main.zip
+- Placez-vous dans le dossier BIO410Install-main
+- Lancer le Terminal (`/Applications/Utilitaires/Terminal.app`) et poursuivez avec le point 2.
+
 2. Lancer le script
 
-Pour une installation standard, tapez la commande suivante:
+Pour une installation standard (avec MicroSoft VSCode comme IDE), tapez (copiez) la commande suivante:
 
 ```
 bash BIO410_install.sh
 ```
 
-Pour installation VSCodium à la place de VSCode, ajouter l'option 'vscodium' :
+Pour une installation de VSCodium comme IDE, ajouter l'option 'vscodium' :
 
 ```
 bash BIO410Install --codium
 ```
 
+Pour une installation de Zed comme IDE, ajouter l'option 'zed' :
+
+```
+bash BIO410Install --zed
+```
 La commande `bash BIO410Install -h` ou `--help` permet de lister les options possibles :
 
   Usage: bash BIO410Install.sh [options]
   Options:                                        
-  --codium    install VSCodium instead of VSCode
-  --remove    remove all Installation   
-  --help, -h  Show this message
+  --codium      install VSCodium as IDE
+  --zed         install Zed as IDE
+  --remove      remove all Installation   
+  --help, -h    Show this message
+  --version, -v Display version info.
+  
+La commande `bash BIO410Install -v` ou `--version` donne les informations de version.
 
-## Configuration de VSCode/Codium
+## Configuration de l'IDE
 
-Une invite propose ensuite à l'utilisateur de l'aider dans la configuration de VSCode/Codium. En cas de refus, le script quitte.
+Une invite propose ensuite à l'utilisateur de l'aider dans la configuration de l'IDE. En cas de refus, le script quitte.
 
-Sinon, une liste d'actions à mener est affichée pour terminer la configuration de VSCode/Codium.
+Sinon, une liste d'actions à mener est affichée pour terminer la configuration de l'IDE.
 
 Quelques copies d'écran sont disponibles ci-dessous pour illustrer cette liste d'actions:
 
- En conservant le terminal ouvert, lancer VSCode/Codium en double-cliquant sur son icône dans le dossier `Applications/`.
+ En conservant le terminal ouvert, lancer l'IDE en double-cliquant sur son icône dans le dossier `Applications/`.
 
 ![1](img/1starting.png)
 
@@ -108,20 +125,16 @@ Quelques copies d'écran sont disponibles ci-dessous pour illustrer cette liste 
 brew remove python
 ```
 
-2. Suppression de VSCode/Codium
+2. Suppression de l'IDE
 
-Les dossiers et fichiers suivants seront effacés
-/Applications/Visual Studio Code.app/
-/Users/thierrygautier/Library/HTTPStorages/com.microsoft.VSCode
-/Users/thierrygautier/Library/Preferences/ByHost/com.microsoft.VSCode.ShipIt.FDF26271-C31D-593D-A810-88CE7D4C1BA2.plist
-/Users/thierrygautier/Library/Preferences/com.microsoft.VSCode.plist
-/var/folders/j7/_zcq0tqd19sbh37bxqbj23z80000gn/C/com.microsoft.VSCode
+Les dossiers et fichiers relatifs aux IDE présents sur le disque seront effacés après accord de l'utilisateur. Chaque IDE installé et identifié sera proposé à la désinstallation.
 
 3. [Suppression de brew](https://www.slingacademy.com/article/how-to-completely-uninstall-homebrew-and-remove-all-its-files/)
-
 
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh)"
 ```
 
 ## Copyright
+
+- MIT License, please see the [licence file](LICENCE)
