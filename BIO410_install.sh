@@ -1,13 +1,14 @@
 #!/bin/bash
 #: Title       : BIO410_Install
 #: Date        : 2026-01-23
-#: Updated     : 2026-03-10
+#: Updated     : 2026-04-13
 #: Author      : Thierry Gautier <tgauti@free.fr>
-#: Version     : 1.2b
+#: Version     : 1.5
 #: Description : Automatize a Macintosh for the BIO410 "Projet en biologie computationnelle" Practical.
 #: Usage       : bash BIO410_Install.sh [options]
 #: Options     : --codium, --zed, --remove, --help, --version
 
+############# PARAMETERS SECTION ###############
 
 # tell the script to exit immediately on any error rather than continuing to
 # the next command after the command with the error
@@ -35,6 +36,8 @@ REMOVE=false
 # tell the script to exit when you press ctrl-c
 trap "exit" INT
 
+############### FUNCTIONS SECTION #############
+
 function quiet() {
     # run a command without any output
     "$@" &>/dev/null
@@ -44,7 +47,7 @@ function exists() {
     # run the quiet command to test for presence
     quiet command -v "$@"
 }
-title_sup(){
+function title_sup(){
 echo -e " ${BLUE}###################################################${NC}"
 echo -e " ${BLUE}#              ${YELLOW}AUTOMATIC CONFIGURATION            ${BLUE}#${NC}"
 echo -e " ${BLUE}#                ${YELLOW}of MacOS and Linux               ${BLUE}#${NC}"
@@ -52,22 +55,22 @@ echo -e " ${BLUE}#                    ${YELLOW}for BIO410                   ${BL
 echo -e " ${BLUE}#         ${GREEN}®2026 TG - UFR chimie biologie          ${BLUE}#${NC}"
 echo -e " ${BLUE}###################################################${NC}"
 }
-title_inf(){
+function title_inf(){
 echo -e " ${BLUE}###################################################${NC}"
 echo -e " ${BLUE}#${NC} This script will test your machine and install  ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC}       - brew: a package manager                 ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC}       - VSCode: an IDE from Microsoft corp.     ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}       - an IDE: (VSCode from MicroSoft)         ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC}       - Python 3: a scientific coding langage   ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC}  ${RED}Follow the instructions that will appear       ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC}  ${RED}on your screen...                              ${BLUE}#${NC}"
 echo -e " ${BLUE}###################################################${NC}\n"
 }
-title_usage() {
+function title_usage() {
 echo -e " ${BLUE}###################################################${NC}"
 echo -e " ${BLUE}# ${YELLOW}Usage${NC}: bash BIO410Install.sh [options]          ${BLUE}#${NC}"
 echo -e " ${BLUE}# ${YELLOW}Options${NC}:                                        ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC} --codium       install VSCodium as IDE          ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC} --zed          install Zed as IDE               ${BLUE}#${NC}"
+#echo -e " ${BLUE}#${NC} --codium       install VSCodium as IDE          ${BLUE}#${NC}"
+#echo -e " ${BLUE}#${NC} --zed          install Zed as IDE               ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC} --remove       ${RED}remove all Installations         ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC} --help, -h     Show this message                ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC} --version, -v  Display version info             ${BLUE}#${NC}"
@@ -75,7 +78,7 @@ echo -e " ${BLUE}###################################################${NC}\n"
 }
 
 # Install VSCode or VSCodium according to user request
-install_app(){
+function install_app(){
    if test -d "$FILE_LOC";then
        true
    else
@@ -88,7 +91,7 @@ install_app(){
 
 
 # Suppression of the installed programs (brew-VSCode/VSCodium/python3)
-complete_remove(){
+function complete_remove(){
 
     title_sup
     SUPP=0
@@ -104,6 +107,7 @@ complete_remove(){
 
 # Beginning of removal
     if $SUPP;then
+        echo -e "\n       ${GREEN}No changes were made.${NC}"
         echo -e "\n       ${CYAN}>>>>>>> End of Script.${NC}\n"
         exit 0
     else
@@ -112,40 +116,45 @@ complete_remove(){
         while true; do
 	        read -p "       Ready to start? (yes/no) " yn
 	        case $yn in
-	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing python..."; echo "REMOVING!" #brew remove python
-                break;;
+	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing python...";
+						#echo "REMOVING!"
+						brew remove python #brew remove python;
+                        break;;
 	            [Nn]* ) echo -e "             ${RED}>${NC} Ok, leaving python"; break;;
-                * ) echo "             Please answer by typing [y]es or [n]o.";;
+                    * ) echo "             Please answer by typing [y]es or [n]o.";;
             esac
         done
-        echo -e "\n       ${RED}>>>>>>> Removing VScode/Codium?${NC}"
+        echo -e "\n       ${RED}>>>>>>> Removing VScode?${NC}"
         while true; do
 	        read -p "       Ready to start? (yes/no) " yn
 	        case $yn in
 	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing VSC..."; VSC=1; break;;
 	            [Nn]* ) echo -e "             ${RED}>${NC} Ok, leaving VSC"; VSC=0; break;;
-                * ) echo "             Please answer by typing [y]es or [n]o.";;
+                    * ) echo "             Please answer by typing [y]es or [n]o.";;
             esac
         done
         if [ "$VSC" == 1 ];then
             if test -d "/Applications/Visual Studio Code.app"; then
-                echo "REMOVING VSCode" # brew remove visual-studio-code
+                #echo "REMOVING VSCode"
+                brew remove ${VSCODE} # brew remove visual-studio-code
+            else
+                echo "VSCode was not found on this machine."
             fi
-            if test -d "/Applications/VSCodium.app"; then
-                echo "REMOVING VSCodium" # brew remove vscodium
-            fi
+            #if test -d "/Applications/VSCodium.app"; then
+            #    echo "REMOVING VSCodium" # brew remove vscodium
+            #fi
         fi
 
         echo -e "\n       ${RED}>>>>>>> Removing brew?${NC}"
         while true; do
 	        read -p "       Ready to start? (yes/no) " yn
 	        case $yn in
-	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing brew..."
-                echo "REMOVING BREW"
-                #/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh)"
-                break;;
+	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing brew...";
+                        #echo "REMOVING BREW"
+                        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh)";
+                        break;;
 	            [Nn]* ) echo -e "             ${RED}>${NC} Ok, leaving brew"; break;;
-                * ) echo "             Please answer by typing [y]es or [n]o.";;
+                    * ) echo "             Please answer by typing [y]es or [n]o.";;
             esac
         done
         echo -e "\n ${MAGENTA} >>>>>>>>>>>>${NC} ${RED} REMOVAL FINISHED ${NC}"
@@ -157,16 +166,16 @@ complete_remove(){
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --codium) VSCODE='vscodium' ;;
-        --remove) complete_remove ;;
+        #--codium) VSCODE='vscodium' ;;
+        -r|--remove) complete_remove ;;
         -h|--help) title_sup; title_usage; exit 0 ;;
-        -v|--version) echo -e "${BLUE}NewYearArchitecture${NC}: version ${VERSION}, TG®2026."; exit 0;;
+        -v|--version) echo -e "\n${BLUE}NewYearArchitecture${NC}: version ${VERSION}\n\tTG®2026\n"; exit 0;;
         *) echo "Option non reconnue: $1" >&2; title_usage; exit 1 ;;
     esac
     shift
 done
 
-
+############# MAIN CODE SECTION #########
 title_sup
 title_inf
 
@@ -187,7 +196,8 @@ if [[ "$unameResult" == 'Darwin' ]]; then isMacOS=true
 elif [[ "$unameResult" == 'Linux' ]]; then isLinux=true
      echo -e "             ${GREEN}>${NC} Script launched on Linux"
      echo -e "\n           ${YELLOW} This environment is not yet supported.${NC}"
-     exit 0
+     echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
+     echo -e "  ${RED}          ************ BYE ****************${NC}\n"; exit 0
 else echo -e "\n             ${RED}> ERROR: Insupported environment."
      echo -e "\n ${RED} >>>>>>>>>>> This script works only on MacOS and Linux.${NC}"
      echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
