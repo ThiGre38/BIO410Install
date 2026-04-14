@@ -195,13 +195,17 @@ if [[ "$unameResult" == 'Darwin' ]]; then isMacOS=true
      echo -e "             OS version: ${OSV}"
 elif [[ "$unameResult" == 'Linux' ]]; then isLinux=true
      echo -e "             ${GREEN}>${NC} Script launched on Linux"
-     echo -e "\n           ${YELLOW} This environment is not yet supported.${NC}"
+     echo "             Processor: ${proc}"
+     OSV=`uname -o`
+     OSR=`uname -r`
+     echo -e "             OS version: ${OSV}, ${OSR}"
+     echo -e "\n     ${YELLOW}WARNING: This environment is not yet supported.${NC}"
      echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
-     echo -e "  ${RED}          ************ BYE ****************${NC}\n"; exit 0
+     echo -e "\n       ${CYAN}>>>>>>> End of Script.${NC}\n"; exit 0
 else echo -e "\n             ${RED}> ERROR: Insupported environment."
      echo -e "\n ${RED} >>>>>>>>>>> This script works only on MacOS and Linux.${NC}"
      echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
-     echo -e "  ${RED}          ************ BYE ****************${NC}\n"; exit 1
+     echo -e "\n       ${CYAN}>>>>>>> End of Script.${NC}\n"; exit 1
 fi
 
 
