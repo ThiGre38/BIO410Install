@@ -49,7 +49,7 @@ function exists() {
     quiet command -v "$@"
 }
 function title_sup(){
-echo -e " ${BLUE}###################################################${NC}"
+echo -e " \n${BLUE}###################################################${NC}"
 echo -e " ${BLUE}#              ${YELLOW}AUTOMATIC CONFIGURATION            ${BLUE}#${NC}"
 echo -e " ${BLUE}#                ${YELLOW}of MacOS and Linux               ${BLUE}#${NC}"
 echo -e " ${BLUE}#                    ${YELLOW}for BIO410                   ${BLUE}#${NC}"
@@ -57,7 +57,7 @@ echo -e " ${BLUE}#         ${GREEN}®2026 TG - UFR chimie biologie          ${BL
 echo -e " ${BLUE}###################################################${NC}"
 }
 function title_inf(){
-echo -e " ${BLUE}###################################################${NC}"
+#echo -e " ${BLUE}###################################################${NC}"
 echo -e " ${BLUE}#${NC} This script will test your machine and install  ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC}       - brew: a package manager                 ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC}       - an IDE: VSCode from MicroSoft           ${BLUE}#${NC}"
@@ -67,7 +67,7 @@ echo -e " ${BLUE}#${NC}  ${RED}on your screen...                              ${
 echo -e " ${BLUE}###################################################${NC}\n"
 }
 function title_usage() {
-echo -e " ${BLUE}###################################################${NC}"
+#echo -e " ${BLUE}###################################################${NC}"
 echo -e " ${BLUE}# ${YELLOW}Usage${NC}: bash BIO410Install.sh [options]          ${BLUE}#${NC}"
 echo -e " ${BLUE}# ${YELLOW}Options${NC}:                                        ${BLUE}#${NC}"
 #echo -e " ${BLUE}#${NC} --codium       install VSCodium as IDE          ${BLUE}#${NC}"
@@ -78,7 +78,7 @@ echo -e " ${BLUE}#${NC} --version, -v  Display version info             ${BLUE}#
 echo -e " ${BLUE}###################################################${NC}\n"
 }
 
-# Install VSCode or VSCodium according to user request
+# Install VSCode
 function install_app(){
    if test -d "$FILE_LOC";then
        true
