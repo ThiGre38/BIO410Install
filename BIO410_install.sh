@@ -1,12 +1,12 @@
 #!/bin/bash
 #: Title       : BIO410_Install
 #: Date        : 2026-01-23
-#: Updated     : 2026-04-13
+#: Updated     : 2026-04-18
 #: Author      : Thierry Gautier <tgauti@free.fr>
 #: Version     : 1.5
 #: Description : Automatize a Macintosh for the BIO410 "Projet en biologie computationnelle" Practical.
 #: Usage       : bash BIO410_Install.sh [options]
-#: Options     : --codium, --zed, --remove, --help, --version
+#: Options     : --remove, --help, --version
 
 ############# PARAMETERS SECTION ###############
 
@@ -49,7 +49,7 @@ function exists() {
     quiet command -v "$@"
 }
 function title_sup(){
-echo -e " \n${BLUE}###################################################${NC}"
+echo -e "\n ${BLUE}###################################################${NC}"
 echo -e " ${BLUE}#              ${YELLOW}AUTOMATIC CONFIGURATION            ${BLUE}#${NC}"
 echo -e " ${BLUE}#                ${YELLOW}of MacOS and Linux               ${BLUE}#${NC}"
 echo -e " ${BLUE}#                    ${YELLOW}for BIO410                   ${BLUE}#${NC}"
@@ -87,12 +87,13 @@ function install_app(){
        brew install --cask $1
    fi
    echo -e "             ${GREEN}>${NC} $1 is installed."
+   version=`code --version`
+   version=`echo ${version} | cut -f1 -d" "`
+   echo -e "             version: ${YELLOW}VS Code${version}${NC}"
 }
-
 
 # Suppression of the installed programs (brew/VSCode/python3)
 function complete_remove(){
-
     title_sup
     SUPP=0
     echo -e "${RED} >>>>>>> ATTENTION : Do you want to uninstall? <<<<<<<${NC}"
@@ -104,7 +105,6 @@ function complete_remove(){
 	       * ) echo " > Please answer by typing [y]es or [n]o.";;
 	    esac
 	done
-
 # Beginning of removal TODO: SECTION OF CODE TO REWRITE AS A FUNCTION
     if $SUPP;then
         echo -e "\n       ${GREEN}No changes were made.${NC}"
@@ -154,7 +154,6 @@ function complete_remove(){
         done
         echo -e "\n ${MAGENTA} >>>>>>>>>>>>${NC} ${RED} REMOVAL FINISHED ${NC}"
     fi
-
     echo -e "\n       ${CYAN}>>>>>>> End of Script.${NC}\n"
     exit 0
 }
@@ -173,7 +172,7 @@ function detect_OS() {
             echo -e "             ${GREEN}>${NC} Script launched on MacOS";;
         Linux*) isLinux=true;
             echo -e "             ${GREEN}>${NC} Script launched on Linux";;
-        *) echo -e " $(RED)Error${NC}: Unsupported OS $OS";
+        *) echo -e " ${RED}Error${NC}: Unsupported OS $OS";
             echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}";
             exit 1;;
     esac
@@ -202,8 +201,6 @@ function install_macos(){
     FILE_LOC="/Applications/VSCodium.app"
     app="vscodium"
     install_app ${app}
-
-# Machine is correctly set up
 }
 
 ####### TODO ######
@@ -216,7 +213,10 @@ while [[ $# -gt 0 ]]; do
         #--codium) VSCODE='vscodium' ;;
         -r|--remove) complete_remove ;;
         -h|--help) title_sup; title_usage; exit 0 ;;
-        -v|--version) echo -e "\n${BLUE}NewYearArchitecture${NC}: version ${VERSION}\n\tTG®2026\n"; exit 0;;
+        -v|--version) title_sup;
+            echo -e "${BLUE} # ./Install.sh${NC}: version ${VERSION}                      ${BLUE}#${NC}";
+            echo -e " ${BLUE}###################################################${NC}\n";
+            exit 0;;
         *) echo "Option non reconnue: $1" >&2; title_usage; exit 1 ;;
     esac
     shift
@@ -261,7 +261,7 @@ else
     echo -e "${RED}Global error{$NC}: wrong OS"
     exit 1
 fi
-
+# Machine is correctly set up
 echo -e "\n       ${CYAN}>>>>>>> Your machine is set up.${NC}"
 
 # Testing python with a basic script
@@ -269,6 +269,8 @@ echo -e "\n ${MAGENTA} 3.>>>>>>>>>>>${NC} Testing the new set up."
 echo -e "       ${CYAN}>>>>>>> Creating a basic python script:${NC}\n"
 
 # creating the python script
+mkdir -p $TARGET_DIR
+cd $TARGET_DIR
 cat << 'EOF' > my_first_script.py
 #!/usr/bin/env python3
 print("Hello world!")
@@ -280,7 +282,8 @@ cat my_first_script.py
 # Executing the script
 echo -e "\n       ${CYAN}>>>>>>> Executing the script:${NC}"
 if exists python3; then
-    echo "python3 my_first_script.py"
+    echo -e "${BLUE}Command issued:${NC} python3 my_first_script.py"
+    echo -e "${BLUE}Result:${NC}"
     python3 my_first_script.py
     # if it displays properly
     echo -e "\n ${MAGENTA} 4.>>>>>>>>>>>${NC} Python3 is working\n."
@@ -293,7 +296,6 @@ fi
 
 # End of set up
 echo -e "       ${CYAN}>>>>>>> End of Installations.${NC}\n"
-
 # VSCode configuration
 echo -e "\n ${MAGENTA} 5.>>>>>>>>>>>${NC} VSCode configuration."
 echo -e "\n       ${CYAN}>>>>>>> Do you want to start the configuration ?${NC}"
