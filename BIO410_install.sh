@@ -59,7 +59,7 @@ function title_inf(){
 echo -e " ${BLUE}###################################################${NC}"
 echo -e " ${BLUE}#${NC} This script will test your machine and install  ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC}       - brew: a package manager                 ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC}       - an IDE: (VSCode from MicroSoft)         ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC}       - an IDE: VSCode from MicroSoft           ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC}       - Python 3: a scientific coding langage   ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC}  ${RED}Follow the instructions that will appear       ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC}  ${RED}on your screen...                              ${BLUE}#${NC}"
