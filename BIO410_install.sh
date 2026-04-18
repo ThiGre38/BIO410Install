@@ -48,6 +48,21 @@ function exists() {
     # run the quiet command to test for presence
     quiet command -v "$@"
 }
+
+# Install VSCode
+function install_app(){
+   if test -d "$FILE_LOC";then
+       true
+   else
+       echo -e "\n       ${CYAN}>>>>>>> Installation de $1...${NC}"
+       brew install --cask $1
+   fi
+   echo -e "             ${GREEN}>${NC} $1 is installed."
+   version=`code --version`
+   version=`echo ${version} | cut -f1 -d" "`
+   echo -e "             version: ${YELLOW}VS Code${version}${NC}"
+}
+
 function title_sup(){
 echo -e "\n ${BLUE}###################################################${NC}"
 echo -e " ${BLUE}#              ${YELLOW}AUTOMATIC CONFIGURATION            ${BLUE}#${NC}"
@@ -78,18 +93,104 @@ echo -e " ${BLUE}#${NC} --version, -v  Display version info             ${BLUE}#
 echo -e " ${BLUE}###################################################${NC}\n"
 }
 
-# Install VSCode
-function install_app(){
-   if test -d "$FILE_LOC";then
-       true
-   else
-       echo -e "\n       ${CYAN}>>>>>>> Installation de $1...${NC}"
-       brew install --cask $1
-   fi
-   echo -e "             ${GREEN}>${NC} $1 is installed."
-   version=`code --version`
-   version=`echo ${version} | cut -f1 -d" "`
-   echo -e "             version: ${YELLOW}VS Code${version}${NC}"
+function detect_OS() {
+    echo -e " ${MAGENTA} 1.>>>>>>>>>>>${NC} Detecting environment."
+    # Initialise variables
+    OS="$(uname -s)"
+    isMacOS=false
+    isLinux=false
+    OSV="$(uname -o)"
+    OSR="$(uname -r)"
+    proc="$(uname -m)"
+    case "$OS" in
+        Darwin*) isMacOS=true;
+            echo -e "             ${GREEN}>${NC} Script launched on MacOS";;
+        Linux*) isLinux=true;
+            echo -e "             ${GREEN}>${NC} Script launched on Linux";;
+        *) echo -e " ${RED}Error${NC}: Unsupported OS $OS";
+            echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}";
+            exit 1;;
+    esac
+    echo -e "             Processor: ${YELLOW}${proc}${NC}"
+    echo -e "             OS version: ${YELLOW}${OSV}${NC}, ${YELLOW}${OSR}${NC}"
+}
+
+function package_management() {
+    if [[ $isMacOS || $isLinux ]]; then
+       if ! exists brew; then
+            echo -e "       ${CYAN}>>>>>>> Installation de brew${NC}"
+            /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+            if $isMacOS;then
+                echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ${HOME}/.zhsrc
+                eval "$(/opt/homebrew/bin/brew shellenv)"
+            else
+                test -d ~/.linuxbrew && eval "$(~/.linuxbrew/bin/brew shellenv)"
+                test -d /home/linuxbrew/.linuxbrew && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+                echo "eval \"\$($(brew --prefix)/bin/brew shellenv)\"" >> ~/.bashrc
+                source ~/.bashrc
+            fi
+            if ! exists brew; then
+               echo -e "\n ${RED} >>>>>>>>>>> Brew installation failed${NC}"
+               echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
+               echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
+               exit 1
+            fi
+       else echo -e "             ${GREEN}>${NC} brew is installed."
+            brew_version=`brew --version`
+            echo -e "             version: ${YELLOW}${brew_version}${NC}"
+       fi
+    fi
+}
+
+
+function install_macos(){
+    # Install python3 for MacOS
+    if exists python3 || exists python; then
+            echo -e "             ${GREEN}>${NC} Python is installed."
+        else
+            echo -e "       ${CYAN}>>>>>>> Installation de Python3"
+            brew install python
+            echo -e "             ${GREEN}>${NC} Python3 installed."
+            ln -s /opt/homebrew/bin/python3 /opt/homebrew/bin/python > /dev/null 2>&1 ||true
+    fi
+    # Display python version
+    if exists python3; then
+        python_version=`python3 --version`
+        echo -e "             version: ${YELLOW}${python_version}${NC}"
+    fi
+    #To change for release
+    #FILE_LOC="/Applications/Visual Studio Code.app"
+    #app="visual-studio-code"
+    #install_app ${app}
+    FILE_LOC="/Applications/VSCodium.app"
+    app="vscodium"
+    install_app ${app}
+}
+
+function install_linux(){
+    # Install python3 for Linux
+    if exists python3; then
+            echo -e "             ${GREEN}>${NC} Python is installed."
+        else
+            echo -e "       ${CYAN}>>>>>>> Installation de Python3"
+            brew install python
+            echo -e "             ${GREEN}>${NC} Python3 installed."
+    fi
+    # Display python version
+    if exists python3; then
+        python_version=`python3 --version`
+        echo -e "             version: ${YELLOW}${python_version}${NC}"
+    fi
+    app="code"
+
+    if ! exists code;then
+        echo -e "\n       ${CYAN}>>>>>>> Installation de ${app}...${NC}"
+        sudo apt-get install code
+    fi
+        echo -e "             ${GREEN}>${NC} ${app} is installed."
+    version=`code --version`
+    version=`echo ${version} | cut -f1 -d" "`
+    echo -e "             version: ${YELLOW}VS Code${version}${NC}"
 }
 
 # Suppression of the installed programs (brew/VSCode/python3)
@@ -158,56 +259,8 @@ function complete_remove(){
     exit 0
 }
 
-function detect_OS() {
-    echo -e " ${MAGENTA} 1.>>>>>>>>>>>${NC} Detecting environment."
-    # Initialise variables
-    OS="$(uname -s)"
-    isMacOS=false
-    isLinux=false
-    OSV=`uname -o`
-    OSR=`uname -r`
-    proc=` uname -m`
-    case "$OS" in
-        Darwin*) isMacOS=true;
-            echo -e "             ${GREEN}>${NC} Script launched on MacOS";;
-        Linux*) isLinux=true;
-            echo -e "             ${GREEN}>${NC} Script launched on Linux";;
-        *) echo -e " ${RED}Error${NC}: Unsupported OS $OS";
-            echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}";
-            exit 1;;
-    esac
-    echo -e "             Processor: ${YELLOW}${proc}${NC}"
-    echo -e "             OS version: ${YELLOW}${OSV}${NC}, ${YELLOW}${OSR}${NC}"
-}
-
-function install_macos(){
-    # Install python3 for MacOS
-    if exists python3; then
-            echo -e "             ${GREEN}>${NC} Python is installed."
-        else
-            echo -e "       ${CYAN}>>>>>>> Installation de Python3"
-            brew install python
-            echo -e "             ${GREEN}>${NC} Python3 installed."
-    fi
-    # Display python version
-    if exists python3; then
-        python_version=`python3 --version`
-        echo -e "             version: ${YELLOW}${python_version}${NC}"
-    fi
-    #To change for release
-    #FILE_LOC="/Applications/Visual Studio Code.app"
-    #app="visual-studio-code"
-    #install_app ${app}
-    FILE_LOC="/Applications/VSCodium.app"
-    app="vscodium"
-    install_app ${app}
-}
-
-####### TODO ######
-function install_linux(){
-    echo "Install Linux to write"
-}
-
+############# MAIN CODE SECTION #########
+# check the option chosen by the user:
 while [[ $# -gt 0 ]]; do
     case "$1" in
         #--codium) VSCODE='vscodium' ;;
@@ -221,36 +274,15 @@ while [[ $# -gt 0 ]]; do
     esac
     shift
 done
-
-############# MAIN CODE SECTION #########
+# if no option, then start main activity
 title_sup
 title_inf
 detect_OS
 # Testing the environnement (MacOS or Linux)
 # TODO : Windows
-
-
-
 # set up package management
 echo -e "\n ${MAGENTA} 2.>>>>>>>>>>>${NC} Set up package management."
-
-if [[ $isMacOS || $isLinux ]]; then
-   if ! exists brew; then
-        echo -e "       ${CYAN}>>>>>>> Installation de brew${NC}"
-        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-        echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ${HOME}/.zhsrc
-        eval "$(/opt/homebrew/bin/brew shellenv)"
-       if ! exists brew; then
-           echo -e "\n ${RED} >>>>>>>>>>> Brew installation failed${NC}"
-           echo -e " ${RED} >>>>>>>>>>> Please check your set up and this script.${NC}"
-           echo -e " ${YELLOW} >>>>>>>>>>> Contact a teacher for help <<<<<<<<<<<${NC}"
-           exit 1
-        fi
-   else echo -e "             ${GREEN}>${NC} brew is installed."
-        brew_version=`brew --version`
-        echo -e "             version: ${YELLOW}${brew_version}${NC}"
-   fi
-fi
+package_management
 
 # If on MacOS or Linux, then install app according to user selection
 if $isMacOS; then
@@ -261,6 +293,7 @@ else
     echo -e "${RED}Global error{$NC}: wrong OS"
     exit 1
 fi
+
 # Machine is correctly set up
 echo -e "\n       ${CYAN}>>>>>>> Your machine is set up.${NC}"
 
