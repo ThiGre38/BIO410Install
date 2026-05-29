@@ -3,7 +3,7 @@
 #: Date        : 2026-01-23
 #: Updated     : 2026-04-18
 #: Author      : Thierry Gautier <tgauti@free.fr>
-#: Version     : 1.5
+#: Version     : 2.0b
 #: Description : Automatize a Macintosh for the BIO410 "Projet en biologie computationnelle" Practical.
 #: Usage       : bash BIO410_Install.sh [options]
 #: Options     : --remove, --help, --version
@@ -193,9 +193,41 @@ function install_linux(){
     echo -e "             version: ${YELLOW}VS Code${version}${NC}"
 }
 
+function check_env(){
+    detect_OS
+    echo "This script works on macOS and popular Linux distros.\n"
+    echo -e " ${MAGENTA} 2.>>>>>>>>>>>${NC} Checking dependencies."
+    echo -e "             ${GREEN}>${NC} brew:"
+
+    # Test of the directory
+    if exists brew; then
+        brew_version=`brew --version`
+        echo -e "                    ${GREEN}✔${NC} ${brew_version}${NC}"
+    else
+        echo -e "                    ${RED}𐄂${NC} not yet installed."
+    fi
+    echo -e "             ${GREEN}>${NC} python3:"
+    if exists python3; then
+        python_version=`python3 --version`
+        echo -e "                    ${GREEN}✔${NC} ${python_version}"
+    else
+        echo -e "                    ${RED}𐄂${NC} not yet installed."
+    fi
+
+    echo -e "             ${GREEN}>${NC} VSCode:"
+    if exists code;then
+        version=`code --version`
+        version=`echo ${version} | cut -f1 -d" "`
+        echo -e "                    ${GREEN}✔${NC} ${version}${NC}"
+    else
+        echo -e "                    ${RED}𐄂${NC} not yet installed."
+    fi
+    exit 0
+}
+
 # Suppression of the installed programs (brew/VSCode/python3)
 function complete_remove(){
-    title_sup
+
     SUPP=0
     echo -e "${RED} >>>>>>> ATTENTION : Do you want to uninstall? <<<<<<<${NC}"
     while true; do
@@ -264,12 +296,13 @@ function complete_remove(){
 while [[ $# -gt 0 ]]; do
     case "$1" in
         #--codium) VSCODE='vscodium' ;;
-        -r|--remove) complete_remove ;;
+        -r|--remove) title_sup; complete_remove ;;
         -h|--help) title_sup; title_usage; exit 0 ;;
         -v|--version) title_sup;
             echo -e "${BLUE} # ./Install.sh${NC}: version ${VERSION}                      ${BLUE}#${NC}";
             echo -e " ${BLUE}###################################################${NC}\n";
             exit 0;;
+        -c|--check) title_sup; check_env;;
         *) echo "Option non reconnue: $1" >&2; title_usage; exit 1 ;;
     esac
     shift
