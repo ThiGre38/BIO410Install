@@ -194,24 +194,29 @@ function install_linux(){
 }
 
 function check_env(){
-    detect_OS
     echo "This script works on macOS and popular Linux distros.\n"
-    echo -e " ${MAGENTA} 2.>>>>>>>>>>>${NC} Checking dependencies."
+    echo
+    detect_OS
+    echo -e "\n ${MAGENTA} 2.>>>>>>>>>>>${NC} Checking dependencies."
     echo -e "             ${GREEN}>${NC} brew:"
 
     # Test of the directory
     if exists brew; then
         brew_version=`brew --version`
         echo -e "                    ${GREEN}✔${NC} ${brew_version}${NC}"
+        BADPIX=false
     else
         echo -e "                    ${RED}𐄂${NC} not yet installed."
+        BADPIX=true
     fi
     echo -e "             ${GREEN}>${NC} python3:"
     if exists python3; then
         python_version=`python3 --version`
         echo -e "                    ${GREEN}✔${NC} ${python_version}"
+        BADPYT=false
     else
         echo -e "                    ${RED}𐄂${NC} not yet installed."
+        BADPYT=true
     fi
 
     echo -e "             ${GREEN}>${NC} VSCode:"
@@ -219,10 +224,20 @@ function check_env(){
         version=`code --version`
         version=`echo ${version} | cut -f1 -d" "`
         echo -e "                    ${GREEN}✔${NC} ${version}${NC}"
+        BADCOD=false
     else
         echo -e "                    ${RED}𐄂${NC} not yet installed."
+        BADCOD=true
     fi
-    exit 0
+    echo
+    if [[ "$BADPYT" == "false" && "$BADPIX" == "false" && "$BADCOD" == "false" ]];then
+        echo -e " ${MAGENTA} 3.>>>>>>>>>>>${NC} Installation complete!"
+        echo; exit 0
+    else
+        echo -e " ${MAGENTA} 3.>>>>>>>>>>>${NC} Installation incomplete!"
+        echo -e " ${RED} ==>${NC} Check the procedure or ask the prof. ${RED}<==${NC}"
+        echo; exit 1
+    fi
 }
 
 # Suppression of the installed programs (brew/VSCode/python3)
