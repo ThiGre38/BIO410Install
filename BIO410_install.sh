@@ -89,8 +89,8 @@ echo -e " ${BLUE}# ${YELLOW}Options${NC}:                                       
 #echo -e " ${BLUE}#${NC} --zed          install Zed as IDE               ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC} --check, -c        ${GREEN}check the installation       ${BLUE}#${NC}"
 echo -e " ${BLUE}#${NC} --remove, -r       ${RED}remove all Installations     ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC} --help, -h         Show this message            ${BLUE}#${NC}"
-echo -e " ${BLUE}#${NC} --version, -v      Display version info         ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} --help, -h         show this message            ${BLUE}#${NC}"
+echo -e " ${BLUE}#${NC} --version, -v      display version info         ${BLUE}#${NC}"
 echo -e " ${BLUE}###################################################${NC}\n"
 }
 

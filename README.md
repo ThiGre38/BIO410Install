@@ -56,28 +56,23 @@ Pour une installation standard (avec MicroSoft VSCode comme IDE), tapez (copiez)
 bash BIO410_install.sh
 ```
 
-Pour une installation de VSCodium comme IDE, ajouter l'option 'vscodium' :
+Pour une vérification complète de l'installation, ajouter l'option '--check' :
 
 ```
-bash BIO410Install --codium
+bash BIO410_install.sh --codium
 ```
 
-Pour une installation de Zed comme IDE, ajouter l'option 'zed' :
-
-```
-bash BIO410Install --zed
-```
-La commande `bash BIO410Install -h` ou `--help` permet de lister les options possibles :
+La commande `bash BIO410_install.sh -h` ou `--help` permet de lister les options possibles :
 
   Usage: bash BIO410Install.sh [options]
   Options:                                        
-  --codium      install VSCodium as IDE
-  --zed         install Zed as IDE
-  --remove      remove all Installation   
-  --help, -h    Show this message
-  --version, -v Display version info.
+  --check, -c        check the installation
+  --remove, -r       remove all Installations
+  --help, -h         show this message
+  --version, -v      display version info
+
   
-La commande `bash BIO410Install -v` ou `--version` donne les informations de version.
+La commande `bash BIO410_install.sh -v` ou `--version` donne les informations de version.
 
 ## Configuration de l'IDE
 
@@ -117,24 +112,36 @@ Quelques copies d'écran sont disponibles ci-dessous pour illustrer cette liste 
 
 ## Dépannage
 
-## Suppression / réinstallation
+## Vérification / Suppression / réinstallation
 
-1. Suppression de python3
+1. Vérification des logiciels installés
 
 ```
-brew remove python
+bash BIO410_install.sh --check
 ```
 
-2. Suppression de l'IDE
+2. Suppression de python3/VSCode/Brew
 
-Les dossiers et fichiers relatifs aux IDE présents sur le disque seront effacés après accord de l'utilisateur. Chaque IDE installé et identifié sera proposé à la désinstallation.
+```
+bash BIO410_install.sh --remove
+```
 
-3. [Suppression de brew](https://www.slingacademy.com/article/how-to-completely-uninstall-homebrew-and-remove-all-its-files/)
+Les dossiers et fichiers relatifs aux programmes sélectionnés seront effacés après accord de l'utilisateur.
+
+4. [Suppression de brew](https://www.slingacademy.com/article/how-to-completely-uninstall-homebrew-and-remove-all-its-files/)
+
+La suppression complète de brew peut nécessiter de recourir à une commande spécifique
 
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh)"
 ```
 
+Il faudra également éditer les fichiers .zshrc ou .bashrc afin de retirer ou commenter toute référence à brew.
+
 ## Copyright
 
-- MIT License, please see the [licence file](LICENCE.md)
+Thierry Gautier\
+Université Grenoble Alpes\
+2026
+
+CC BY-NC-SA 4.0, please see the [licence file](LICENCE.md)
