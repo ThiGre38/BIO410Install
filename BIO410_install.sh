@@ -195,7 +195,7 @@ function install_linux(){
 }
 
 function check_env(){
-    echo "This script works on macOS and popular Linux distros."
+    echo "This script works on macOS and popular Debian/Ubuntu Linux distros."
     echo
     detect_OS
     echo -e "\n ${MAGENTA} 2.>>>>>>>>>>>${NC} Checking dependencies."
