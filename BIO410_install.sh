@@ -3,7 +3,7 @@
 #: Date        : 2026-01-23
 #: Updated     : 2026-04-18
 #: Author      : Thierry Gautier <tgauti@free.fr>
-#: Version     : 2.0b
+#: Version     : 2.0
 #: Description : Automatize a Macintosh for the BIO410 "Projet en biologie computationnelle" Practical.
 #: Usage       : bash BIO410_Install.sh [options]
 #: Options     : --remove, --help, --version
@@ -19,7 +19,7 @@ set -euo pipefail
 
 # ---- parameters ----
 # Colors for status messages
-VERSION=2.0b
+VERSION=2.0
 RED='\033[1;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -29,9 +29,9 @@ MAGENTA='\033[0;35m'
 NC='\033[0m' # No Color
 
 TARGET_DIR="${HOME}/Documents/BIO410"
-VSCODE='vscodium'
+#VSCODE='vscodium'
 # To change for the release.
-#VSCODE='visual-studio-code'
+VSCODE='visual-studio-code'
 REMOVE=false
 
 # tell the script to exit when you press ctrl-c
@@ -159,12 +159,12 @@ function install_macos(){
         echo -e "             version: ${YELLOW}${python_version}${NC}"
     fi
     #To change for release
-    #FILE_LOC="/Applications/Visual Studio Code.app"
-    #app="visual-studio-code"
-    #install_app ${app}
-    FILE_LOC="/Applications/VSCodium.app"
-    app="vscodium"
+    FILE_LOC="/Applications/Visual Studio Code.app"
+    app="visual-studio-code"
     install_app ${app}
+    #FILE_LOC="/Applications/VSCodium.app"
+    #app="vscodium"
+    #install_app ${app}
 }
 
 function install_linux(){
@@ -314,7 +314,7 @@ while [[ $# -gt 0 ]]; do
         -r|--remove) title_sup; complete_remove ;;
         -h|--help) title_sup; title_usage; exit 0 ;;
         -v|--version) title_sup;
-            echo -e "${BLUE} # ./Install.sh${NC}: version ${VERSION}                      ${BLUE}#${NC}";
+            echo -e "${BLUE} # ./BIO410_install.sh${NC}: version ${VERSION}               ${BLUE}#${NC}";
             echo -e " ${BLUE}###################################################${NC}\n";
             exit 0;;
         -c|--check) title_sup; check_env;;
@@ -394,7 +394,8 @@ if [ "$CONF" == 1 ]; then
 echo -e "             ${GREEN}>${NC} Starting ${VSCODE}..."
     echo "1. Put both VScode and terminal windows visible"
     if $isMacOS;then
-        open "/Applications/VSCodium.app"
+        # open "/Applications/VSCodium.app"
+        open "/Applications/Visual Studio Code.app"
     fi
     echo "2. Click the file icon at the top of the left tool bar."
     echo "3. Click then the 'Open Folder' button"
