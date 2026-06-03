@@ -1,7 +1,7 @@
 #!/bin/bash
 #: Title       : BIO410_Install
 #: Date        : 2026-01-23
-#: Updated     : 2026-04-18
+#: Updated     : 2026-06-03
 #: Author      : Thierry Gautier <tgauti@free.fr>
 #: Version     : 2.0
 #: Description : Automatize a Macintosh for the BIO410 "Projet en biologie computationnelle" Practical.
