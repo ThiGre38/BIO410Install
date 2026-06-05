@@ -311,7 +311,7 @@ function complete_remove(){
 # check the option chosen by the user:
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        #--codium) VSCODE='vscodium' ;;
+        #-C| --Codium) VSCODE='vscodium' ;;
         -r|--remove) title_sup; complete_remove ;;
         -h|--help) title_sup; title_usage; exit 0 ;;
         -v|--version) title_sup;

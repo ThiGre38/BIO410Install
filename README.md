@@ -1,4 +1,4 @@
-# BIO410: Script d'installation pour MacOS
+# BIO410: Installation <img src="http://fac38ens.free.fr/images/Logo_UGA24.jpg" width=90 align="right">
 
 ## But
 
@@ -143,5 +143,7 @@ Il faudra également éditer les fichiers .zshrc ou .bashrc afin de retirer ou c
 Thierry Gautier\
 Université Grenoble Alpes\
 2026
+
+<img src="http://fac38ens.free.fr/images/Logo_UGA24.jpg" width=75 align="right">
 
 CC BY-NC-SA 4.0, please see the [licence file](LICENCE.md)
