@@ -84,7 +84,7 @@ La commande `bash BIO410_install.sh -v` ou `--version` donne les informations de
 - Une invite propose ensuite à l'utilisateur de l'aider dans la configuration de l'IDE. En cas de refus, le script quitte.
 - Si vous demandez d'effectuer la configuration à la fin de l'installation, le script lance l'application VSCode automatiquement
 
-![ouverture](vscode.png)
+![ouverture](img/vscode.png)
 
 - Une liste d'actions à mener est affichée pour terminer la configuration de l'IDE.
 - Quelques copies d'écran sont disponibles ci-dessous pour illustrer cette liste d'actions:
