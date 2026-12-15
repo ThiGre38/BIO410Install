@@ -12,7 +12,10 @@ En cas de blocage, cesser son utilisation et expliquer le problème à un enseig
 
 ## Prérequis
 
-- Il suffit d'avoir un Macintosh tournant sous une version récente de MacOS (à partir de Sequoia) ou un PC-Linux (Debian: [Ubuntu](https://www.ubuntu-fr.org), [Mint](https://linuxmint.com)), un accès au Terminal (localisé dans le dossier `/Applications/Utilitaires/` des Macs), et les droits administrateurs sur le compte utilisateur.
+- Avoir un Macintosh tournant sous une version récente de MacOS (à partir de Sequoia - MacOS v15.)
+- Avoir un PC-Linux (Debian: [Ubuntu](https://www.ubuntu-fr.org), [Mint](https://linuxmint.com))
+- Avoir accès au Terminal (dans le dossier `/Applications/Utilitaires/` des Macs)
+- Avoir les droits administrateurs sur le compte utilisateur.
 
 - Pour les Macs, les outills en ligne de commande de `Xcode` doivent être installés. Xcode peut être installé par la commande suivante à taper dans le terminal :
 
@@ -30,32 +33,34 @@ sudo apt-get curl
 
 ## Fonctionnement du script
 
-1. Le script vérifie la présence de [homebrew](https://brew.sh/). En cas d'absence, brew est installé et la version affichée.
-2. Puis le script vérifie la présence de [Visual Studio Code](https://code.visualstudio.com) (MicroSoft). En cas d'absence de l'application, le script installe par défaut VSCode de MicroSoft.
-3. Enfin, python3 est installé, sa version affichée et un script python est créé et testé.
-4. L'affichage final est présenté ci-dessous quand toutes les installations sont déjà présentes
+1. Le script informe de ce qu'il va faire
+2. Il vérifie la présence de [homebrew](https://brew.sh/). En cas d'absence, brew est installé et la version affichée.
+3. Il vérifie ensuite la présence de [Visual Studio Code](https://code.visualstudio.com) (MicroSoft). En cas d'absence, VSCode de MicroSoft est installé.
+4. Enfin, s'il n'est pas détecté, python3 est installé et sa version affichée
+5. Un script python "Hello World" est créé et testé.
+6. L'affichage final est présenté ci-dessous quand toutes les installations sont déjà présentes
 
 ![OK](img/script.png)
 
 En cas d'échec, le script stoppe en indiquant l'étape bloquante et invite à revoir la configuration et à se rapprocher d'un enseignant pour de l'aide.
 
-![OK](img/fail.png)
+![Fail](img/fail.png)
 
 ## Installation
 
-1. Cloner le projet
+1. Installer le script
 
-- Dans une fenêtre du terminal, tapez les commandes suivantes (chaque ligne est validée par l'appuie sur la touche `Enter` ⏎)
+- téléchargez le [lien suivant](https://github.com/ThiGre38/BIO410Install/archive/refs/heads/main.zip)
+- Décompressez le fichier `BIO410Install-main.zip`
+- Placez-vous dans le dossier `BIO410Install-main`
+- Lancer le Terminal et poursuivez avec le point 2.
 
+(Si vous connaissez `git`, vous pouvez cloner le projet et travail dans la copie
 ```
 git clone https://github.com/ThiGre38/BIO410Install.git
 cd BIO410Install
 ```
-
-- Si vous n'avez pas git sur votre machine, téléchargez le [lien suivant](https://github.com/ThiGre38/BIO410Install/archive/refs/heads/main.zip)
-- Décompressez le fichier BIO410Install-main.zip
-- Placez-vous dans le dossier BIO410Install-main
-- Lancer le Terminal et poursuivez avec le point 2.
+)
 
 2. Lancer le script
 
@@ -71,7 +76,9 @@ La commande `bash BIO410_install.sh -h` ou `--help` permet de lister les options
 
 ![help](img/help.png)
 
-La commande `bash BIO410_install.sh -v` ou `--version` donne les informations de version.
+La commande `bash BIO410_install.sh -v` ou `--version` donne les informations de version
+
+![version](img/version410.png)
 
 ## Configuration de l'IDE
 
@@ -125,21 +132,26 @@ bash BIO410_install.sh --check
 
 2. Suppression de python3/VSCode/Brew
 
+À la fin des TP ou à tout moment, vous pouvez procéder à la désinstallation complète des programmes avec la commande suivante :
+
 ```
 bash BIO410_install.sh --remove
 ```
+Une confirmation sera demandée avant de lancer la procédure de désintallation
+
+![remove](img/remove.png)
 
 Les dossiers et fichiers relatifs aux programmes sélectionnés seront effacés après accord de l'utilisateur.
 
 4. [Suppression de brew](https://www.slingacademy.com/article/how-to-completely-uninstall-homebrew-and-remove-all-its-files/)
 
-La suppression complète de brew peut nécessiter de recourir à une commande spécifique
+La suppression complète de `brew` peut nécessiter de recourir à une commande spécifique
 
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh)"
 ```
 
-Il faudra également éditer les fichiers `~/.zshrc` ou `~/.bashrc` afin de retirer ou commenter toute référence à brew (à adapter si votre shell est différent tcsh, fish, etc).
+Il faudra également éditer les fichiers `~/.zshrc` ou `~/.bashrc` afin de retirer ou commenter toute référence à brew (à adapter si votre shell est différent `tcsh`, `fish`, etc).
 
 ## Copyright
 
