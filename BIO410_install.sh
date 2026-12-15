@@ -261,18 +261,21 @@ function complete_remove(){
         exit 0
     else
         echo -e "\n ${MAGENTA} >>>>>>>>>>>>${NC} ${RED} REMOVAL REQUESTED ${NC}"
-        echo -e "\n       ${RED}>>>>>>> Removing python?${NC}"
-        while true; do
-	        read -p "       Ready to start? (yes/no) " yn
-	        case $yn in
-	            [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing python...";
-						#echo "REMOVING!"
-						brew remove python #brew remove python;
-                        break;;
-	            [Nn]* ) echo -e "             ${RED}>${NC} Ok, leaving python"; break;;
-                    * ) echo "             Please answer by typing [y]es or [n]o.";;
-            esac
-        done
+        detect_OS
+        if $isMacOS; then
+            echo -e "\n       ${RED}>>>>>>> Removing python?${NC}"
+            while true; do
+                read -p "       Ready to start? (yes/no) " yn
+                case $yn in
+                    [Yy]* ) echo -e "             ${RED}>${NC} Ok, removing python...";
+                            #echo "REMOVING!"
+                            brew remove python #brew remove python;
+                            break;;
+                    [Nn]* ) echo -e "             ${RED}>${NC} Ok, leaving python"; break;;
+                        * ) echo "             Please answer by typing [y]es or [n]o.";;
+                esac
+                done
+        fi
         echo -e "\n       ${RED}>>>>>>> Removing VScode?${NC}"
         while true; do
 	        read -p "       Ready to start? (yes/no) " yn
