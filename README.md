@@ -55,7 +55,7 @@ En cas d'échec, le script stoppe en indiquant l'étape bloquante et invite à r
 - Placez-vous dans le dossier `BIO410Install-main`
 - Lancer le Terminal et poursuivez avec le point 2.
 
-(Si vous connaissez `git`, vous pouvez cloner le projet et travail dans la copie
+(Si vous connaissez `git`, vous pouvez cloner le projet et travailler dans la copie
 ```
 git clone https://github.com/ThiGre38/BIO410Install.git
 cd BIO410Install
