@@ -69,14 +69,8 @@ bash BIO410_install.sh
 
 La commande `bash BIO410_install.sh -h` ou `--help` permet de lister les options possibles :
 
-  Usage: bash BIO410Install.sh [options]
-  Options:                                        
-  --check, -c        check the installation
-  --remove, -r       remove all Installations
-  --help, -h         show this message
-  --version, -v      display version info
+![help](img/help.png)
 
-  
 La commande `bash BIO410_install.sh -v` ou `--version` donne les informations de version.
 
 ## Configuration de l'IDE
